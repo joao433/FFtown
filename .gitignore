@@ -1,0 +1,18 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Runtime persistence stores (should not be committed with customer/order data)
+*_store.json
+orders_store.json
+tickets_store.json
+users_store.json
+products_store.json
+parties_store.json
+*.local.json
+config.local.php

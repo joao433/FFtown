@@ -1,0 +1,31 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Roteamento de APIs PHP para hospedagens cPanel / InfinityFree / Hostinger / Apache
+  RewriteRule ^api/checkout/?$ api.php?action=checkout [QSA,L]
+  RewriteRule ^api/checkin/?$ api.php?action=checkin [QSA,L]
+  RewriteRule ^api/products/save/?$ api.php?action=save_product [QSA,L]
+  RewriteRule ^api/products/([^/]+)/?$ api.php?action=delete_product&id=$1 [QSA,L]
+  RewriteRule ^api/products/?$ api.php?action=products [QSA,L]
+  RewriteRule ^api/users/save/?$ api.php?action=save_user [QSA,L]
+  RewriteRule ^api/users/delete/?$ api.php?action=delete_user [QSA,L]
+  RewriteRule ^api/users/([^/]+)/?$ api.php?action=delete_user&id=$1 [QSA,L]
+  RewriteRule ^api/users/?$ api.php?action=users [QSA,L]
+  RewriteRule ^api/auth/login/?$ api.php?action=login [QSA,L]
+  RewriteRule ^api/tickets/all/?$ api.php?action=tickets_all [QSA,L]
+  RewriteRule ^api/tickets/lookup/?$ api.php?action=tickets_lookup [QSA,L]
+  RewriteRule ^api/tickets/checkin/?$ api.php?action=checkin [QSA,L]
+  RewriteRule ^api/tickets/create/?$ api.php?action=create_ticket [QSA,L]
+  RewriteRule ^api/tickets/?$ api.php?action=tickets [QSA,L]
+  RewriteRule ^api/orders/track/?$ api.php?action=track_order [QSA,L]
+  RewriteRule ^api/orders/status/?$ api.php?action=update_order_status [QSA,L]
+  RewriteRule ^api/orders/cancel/?$ api.php?action=cancel_order [QSA,L]
+  RewriteRule ^api/orders/all/?$ api.php?action=orders_all [QSA,L]
+  RewriteRule ^api/orders/?$ api.php?action=orders [QSA,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

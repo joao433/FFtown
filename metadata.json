@@ -1,0 +1,6 @@
+{
+  "name": "Family Fun Town",
+  "description": "Family Fun Town amusement park website in Orange City, Florida — Go-Karts, Mini Golf, Arcade, Batting Cages, and Dining.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
